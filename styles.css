@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #172e31;
+  background: #e8edeb;
+  --ink: #173438;
+  --line: #bbc9c6;
+  --paper: #fff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.3rem; }
+h2, summary { font-size: 1rem; font-weight: 700; }
+button, input, select, textarea, .button { font: inherit; }
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: .4rem .75rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: #edf6f3; }
+button:disabled { opacity: .45; cursor: default; }
+.primary { color: white; background: #174e47; border-color: #174e47; }
+.primary:hover { background: #103d37; }
+:focus-visible, input:focus-visible + label { outline: 3px solid #1b746c; outline-offset: 2px; }
+body:has(#load:focus-visible) label[for=load],
+body:has(#certificates:focus-visible) label[for=certificates] { outline: 3px solid #1b746c; outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.toolbar, .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.toolbar { padding: .65rem clamp(.75rem, 3vw, 2rem); background: #fcfefa; border-bottom: 1px solid var(--line); }
+.actions { display: flex; gap: .45rem; flex-wrap: wrap; }
+.workspace { display: grid; grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr); min-height: calc(100vh - 3.9rem); }
+.editor { padding: 1rem; background: #f6f8f5; border-right: 1px solid var(--line); }
+.panel { padding: .85rem; border: 1px solid var(--line); background: white; border-radius: .45rem; margin-bottom: .85rem; }
+.panel p, .status, .hint, small { font-size: .85rem; color: #405a56; }
+.panel p { margin: .4rem 0 .65rem; }
+.status { display: block; overflow-wrap: anywhere; }
+.status:empty { display: none; }
+.panel .status { margin-top: .5rem; }
+summary { cursor: pointer; }
+.fields { display: grid; margin-top: .65rem; gap: .3rem; }
+.fields > label { margin-top: .35rem; }
+input:not([type=file]), select, textarea { width: 100%; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: .25rem; background: white; color: var(--ink); }
+.section-editor { margin-bottom: .55rem; }
+.section-editor textarea { display: block; min-height: 4rem; resize: vertical; }
+.section-heading { display: flex; align-items: center; gap: .3rem; margin-bottom: .2rem; }
+.section-heading label { flex: 1; font-weight: 600; }
+.section-heading button { min-height: 2rem; padding: .15rem .45rem; }
+.handle { cursor: grab; padding: .25rem; user-select: none; }
+.section-editor.drag-over { outline: 2px solid #1b746c; }
+.preview { min-width: 0; }
+.preview-bar { padding: .65rem 1rem; background: #e8edeb; }
+.preview-bar label { display: flex; align-items: center; gap: .4rem; }
+#page-count { font-size: .8rem; }
+#preview-scroll { overflow: auto; padding: .5rem 1rem 1.5rem; }
+#pages { display: grid; justify-items: start; gap: 1rem; width: max-content; margin-inline: auto; }
+.sheet { width: 210mm; height: 297mm; padding: 15mm; background: white; color: #202629; box-shadow: 0 2px 9px #2c3d3b26; font: 11pt/1.45 Georgia, serif; overflow-wrap: anywhere; }
+.sheet-content { height: 100%; }
+.resume-header { margin-bottom: 8mm; }
+.resume-name { font-size: 27pt; line-height: 1.1; }
+.resume-contact { margin-top: 2.5mm; white-space: pre-wrap; }
+.resume-section { margin-top: 4mm; }
+.resume-section h3 { font-size: 12pt; margin: 0 0 2mm; border-bottom: 1px solid #737d7c; }
+.entry { margin: 0 0 2mm; white-space: pre-wrap; }
+.entry a { color: inherit; }
+.folio { font-family: "Segoe UI", sans-serif; border-left: 9mm solid #442c53; padding-left: 12mm; }
+.folio .resume-name { color: #442c53; font-weight: 400; font-size: 32pt; }
+.folio .resume-section h3 { border: 0; color: #442c53; letter-spacing: .05em; text-transform: uppercase; }
+.modern { font-family: Calibri, "Segoe UI", sans-serif; }
+.modern .resume-header { background: #d9eeeb; border-top: 2mm solid #235853; padding: 5mm; }
+.modern .resume-name { color: #164743; }
+.modern .resume-section h3 { color: #164743; border-color: #7ca29f; }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; }
+  .editor { border-right: 0; }
+}
+@page { size: A4; margin: 0; }
+@media print {
+  html, body, .workspace, .preview, #preview-scroll, #pages { display: block; margin: 0; padding: 0; width: auto; min-height: 0; overflow: visible; background: white; }
+  .toolbar, .editor, .preview-bar { display: none !important; }
+  .sheet { height: 296.8mm; box-shadow: none; break-after: page; print-color-adjust: exact; }
+  .sheet:last-child { break-after: auto; }
+}

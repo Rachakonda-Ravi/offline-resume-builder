@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src blob: data:; img-src blob: data:; base-uri 'none'; form-action 'none'">
+  <title>Offline Resume Builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/pdf.js"></script>
+  <script defer src="vendor/ocr.js"></script>
+  <script defer src="certificates.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <h1>Resume Builder</h1>
+    <div class="actions">
+      <button id="save" type="button">Save project</button>
+      <label class="button" for="load">Load project</label>
+      <input class="visually-hidden" id="load" type="file" accept=".json,application/json">
+      <button id="export" type="button" class="primary">Export PDF</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="editor" aria-label="Resume editor">
+      <section class="panel" aria-labelledby="cert-title">
+        <h2 id="cert-title">Start with certificates</h2>
+        <p>Choose the certificate folder on this device. Files are read locally.</p>
+        <label class="button" for="certificates">Choose certificate folder</label>
+        <input class="visually-hidden" id="certificates" type="file" webkitdirectory multiple>
+        <output id="import-status" class="status" aria-live="polite"></output>
+      </section>
+      <details class="panel" id="edit-details" open>
+        <summary>Resume details</summary>
+        <div class="fields">
+          <label for="name">Full name</label>
+          <input id="name" autocomplete="name">
+          <label for="method">Preferred contact method</label>
+          <select id="method">
+            <option>Email</option><option>Phone</option><option>WhatsApp</option><option>LinkedIn</option><option>Other</option>
+          </select>
+          <label for="contact">Contact details</label>
+          <input id="contact">
+          <label for="github">GitHub URL <small>Optional</small></label>
+          <input id="github" type="url" placeholder="https://github.com/…">
+          <p class="hint">Enter one item per line. Drag sections by the handle or use the arrow buttons.</p>
+          <div id="sections"></div>
+        </div>
+      </details>
+      <output id="status" class="status" aria-live="polite"></output>
+    </aside>
+    <section class="preview" aria-label="Live A4 preview">
+      <div class="preview-bar">
+        <div><h2>A4 preview</h2><output id="page-count" aria-live="polite"></output></div>
+        <label for="template">Template
+          <select id="template">
+            <option value="classic">Classic</option>
+            <option value="folio">Folio</option>
+            <option value="modern">Modern</option>
+          </select>
+        </label>
+      </div>
+      <div id="preview-scroll"><div id="pages"></div></div>
+    </section>
+  </main>
+</body>
+</html>
